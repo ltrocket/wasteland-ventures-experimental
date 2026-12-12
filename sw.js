@@ -1,7 +1,7 @@
 'use strict';
 
 const VERSION = '0.1';
-const BUILD = 'experimental-perks-r1';
+const BUILD = 'experimental-reader-20261213-1e29e0b7';
 const scopeURL = new URL(self.registration.scope);
 const shellURL = new URL('index.html', scopeURL).href;
 const cachePrefix = 'wasteland-ventures-experimental:' + encodeURIComponent(scopeURL.href) + ':';
@@ -20,6 +20,7 @@ function cacheKey(request) {
       (url.pathname === scopeURL.pathname || url.pathname === new URL(shellURL).pathname)) {
     return shellURL;
   }
+  if (url.pathname === new URL('assets/legacy-en.gz',scopeURL).pathname) return url.origin + url.pathname;
   return manifestPaths.has(url.pathname) ? url.origin + url.pathname : null;
 }
 
@@ -27,6 +28,7 @@ function canStore(response, key) {
   if (response.status !== 200) return false;
   const finalURL = new URL(response.url);
   if (finalURL.origin !== scopeURL.origin || !finalURL.pathname.startsWith(scopeURL.pathname)) return false;
+  if (key.endsWith('/assets/legacy-en.gz')) return !/text\/html/i.test(response.headers.get('Content-Type') || '');
   const contentType = response.headers.get('Content-Type') || '';
   return key === shellURL ? /text\/html/i.test(contentType) : /json/i.test(contentType);
 }
