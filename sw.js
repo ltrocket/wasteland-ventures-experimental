@@ -1,7 +1,7 @@
 'use strict';
 
 const VERSION = '0.1';
-const BUILD = 'experimental-reader-20261213-1e29e0b7';
+const BUILD = 'experimental-reader-20261213-fcf7a4a4';
 const scopeURL = new URL(self.registration.scope);
 const shellURL = new URL('index.html', scopeURL).href;
 const cachePrefix = 'wasteland-ventures-experimental:' + encodeURIComponent(scopeURL.href) + ':';
@@ -11,7 +11,7 @@ const manifestPaths = new Set(
     .map(name => new URL(name, scopeURL).pathname)
 );
 
-// The entire reader, its translations and all illustrations ship in index.html.
+// The primary reader is self-contained. Cache the legacy translation only if requested.
 // Ports, sibling Pages projects and unrelated files never share these cache keys.
 function cacheKey(request) {
   const url = new URL(request.url);
